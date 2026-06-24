@@ -1,0 +1,4 @@
+# Mengabaikan folder environment dan cache
+**/.venv/
+**/__pycache__/
+*.db
