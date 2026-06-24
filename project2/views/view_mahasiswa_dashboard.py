@@ -25,6 +25,22 @@ class MahasiswaDashboard:
         
         tk.Label(header_frame, text=f"Halo, {username}!", font=("Segoe UI", 20, "bold"), bg="#5DADE2", fg="white").pack(side="left", padx=30, pady=25)
         
+        # --- HEADER ---
+        header_frame = tk.Frame(self.root, bg="#5DADE2", height=100)
+        header_frame.pack(fill="x")
+        header_frame.pack_propagate(False)
+        
+        tk.Label(header_frame, text=f"Halo, {username}!", font=("Segoe UI", 20, "bold"), bg="#5DADE2", fg="white").pack(side="left", padx=30, pady=25)
+        
+        tgl_sekarang = datetime.now().strftime("%A, %d %b %Y")
+        tk.Label(header_frame, text=tgl_sekarang, font=("Segoe UI", 12), bg="#5DADE2", fg="#EBF5FB").pack(side="right", padx=30, pady=30)
+        
+        # --- TAMBAHKAN TOMBOL LOGOUT DI SINI ---
+        btn_logout = tk.Button(header_frame, text="Logout", command=self.aksi_logout, 
+                               bg="#C0392B", fg="white", font=("Segoe UI", 9, "bold"), 
+                               relief="flat", cursor="hand2", padx=10)
+        btn_logout.pack(side="right", padx=(0, 10))
+        
         # Tanggal Hari Ini
         tgl_sekarang = datetime.now().strftime("%A, %d %b %Y")
         tk.Label(header_frame, text=tgl_sekarang, font=("Segoe UI", 12), bg="#5DADE2", fg="#EBF5FB").pack(side="right", padx=30, pady=30)
@@ -62,6 +78,14 @@ class MahasiswaDashboard:
         info_frame.pack(fill="x", pady=30, ipady=10)
         tk.Label(info_frame, text="💡 Pastikan Anda melakukan presensi sesuai jadwal mata kuliah.", font=("Segoe UI", 10), bg=self.bg_kartu, fg=self.teks_sekunder).pack(pady=10)
 
+    def aksi_logout(self):
+        # Membersihkan semua widget yang ada di root saat ini
+        for widget in self.root.winfo_children():
+            widget.destroy()
+        
+        # Import LoginView di sini untuk menghindari circular import
+        from views.view_login import LoginView
+        LoginView(self.root)
     def proses_absen(self, status):
         if submit_absensi(self.username, status):
             messagebox.showinfo("Presensi Berhasil", f"Status '{status}' Anda untuk hari ini telah tercatat di sistem.", parent=self.root)

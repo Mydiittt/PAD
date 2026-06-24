@@ -89,6 +89,12 @@ class DosenDashboard:
         btn_hapus = tk.Button(action_frame, text="🗑️ Hapus Data", command=self.proses_hapus, bg="#E74C3C", fg="white", font=("Segoe UI", 10, "bold"), relief="flat", cursor="hand2")
         btn_hapus.pack(fill="x", padx=20, pady=5, ipady=5)
 
+        # --- TAMBAHKAN TOMBOL LOGOUT DI SINI ---
+        btn_logout = tk.Button(action_frame, text="🚪 Logout", command=self.aksi_logout, 
+                               bg="#2C3E50", fg="white", font=("Segoe UI", 10, "bold"), 
+                               relief="flat", cursor="hand2")
+        btn_logout.pack(fill="x", padx=20, pady=20, ipady=5) # pady 20 memberikan jarak dari tombol hapus
+
         self.muat_data()
         
     def muat_data(self):
@@ -129,6 +135,15 @@ class DosenDashboard:
                 hapus_data_absensi(id_absen)
                 messagebox.showinfo("Sukses", "Data berhasil dihapus!")
                 self.muat_data()
+    
+    def aksi_logout(self):
+        # Membersihkan semua widget yang ada di root saat ini
+        for widget in self.root.winfo_children():
+            widget.destroy()
+        
+        # Import LoginView di sini untuk menghindari circular import
+        from views.view_login import LoginView
+        LoginView(self.root)
                 
     def proses_export(self):
         # Membuka jendela dialog penyimpanan file

@@ -81,6 +81,7 @@ class LoginView:
         else:
             messagebox.showerror("Kesalahan", "Kombinasi Username atau Password salah!")
 
+
     # === JENDELA POP-UP REGISTRASI MODERN ===
     def buka_registrasi(self):
         reg_window = tk.Toplevel(self.root)
